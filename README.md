@@ -1,5 +1,8 @@
 # OnnxOCR for Dify
 
+[English](README.md) | [中文](README_zh.md)
+
+
 ## Description
 
 OnnxOCR is a Dify plugin that extracts text from images using the OnnxOCR API. This plugin provides a simple and efficient way to convert images containing text into machine-readable text format within Dify workflows and applications.
@@ -63,6 +66,40 @@ Additional Text
   ]
 }
 ```
+
+## Workflow Integration Guide
+
+### Basic Integration Steps
+
+1. **Add OnnxOCR Node**: Add the OnnxOCR tool to your workflow
+2. **Configure Parameters**: Set the image URL and optional API endpoint
+3. **Use Output Variables**: Reference the extracted text in subsequent nodes
+
+### Processing Uploaded Images
+
+If you need to process user-uploaded images, use a code execution node to extract file URLs:
+
+```python
+def main(files: list) -> dict:
+    image_urls = []
+    
+    if files:
+        for file_obj in files:
+            if isinstance(file_obj, dict) and file_obj.get('type') == 'image' and 'url' in file_obj:
+                image_urls.append(file_obj['url'])
+    
+    return {
+        'image_urls': image_urls
+    }
+```
+
+**Usage Steps:**
+1. Add a **Code Execution Node** with the above code
+2. Pass file uploads as input to the code node
+3. The code node outputs `image_urls` (Array[string])
+4. Use an **Iteration Node** to loop through the URL array
+5. Call the OnnxOCR node within the iteration to process each image
+
 
 ## Installation
 
