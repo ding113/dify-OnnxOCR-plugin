@@ -1,0 +1,17 @@
+identity:
+  author: "ding113"
+  name: "onnxocr"
+  label:
+    en_US: "OnnxOCR"
+    zh_Hans: "OnnxOCR"
+    pt_BR: "OnnxOCR"
+  description:
+    en_US: "High-performance OCR solution using OnnxOCR API with ONNX-optimized PaddleOCR backend. Extract text from images via URL input."
+    zh_Hans: "使用OnnxOCR API的高性能OCR解决方案，基于ONNX优化的PaddleOCR后端。通过URL输入从图片中提取文字。"
+    pt_BR: "High-performance OCR solution using OnnxOCR API with ONNX-optimized PaddleOCR backend. Extract text from images via URL input."
+  icon: "icon.svg"
+tools:
+  - tools/ocr-tool.yaml
+extra:
+  python:
+    source: provider/ocr-tool.py

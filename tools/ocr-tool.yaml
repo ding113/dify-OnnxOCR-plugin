@@ -1,0 +1,56 @@
+identity:
+  name: "onnxocr"
+  author: "ding113"
+  label:
+    en_US: "OnnxOCR Text Extraction"
+    zh_Hans: "OnnxOCR文字提取"
+    pt_BR: "OnnxOCR Text Extraction"
+description:
+  human:
+    en_US: "High-performance text extraction from images using OnnxOCR with ONNX-optimized PaddleOCR backend"
+    zh_Hans: "使用OnnxOCR从图片中高性能提取文字，基于ONNX优化的PaddleOCR后端"
+    pt_BR: "High-performance text extraction from images using OnnxOCR with ONNX-optimized PaddleOCR backend"
+  llm: "Extract text from images using the high-performance OnnxOCR API. This tool processes image URLs and returns extracted text with confidence scores and bounding box coordinates."
+parameters:
+  - name: image_url
+    type: string
+    required: true
+    label:
+      en_US: Image URL
+      zh_Hans: 图片URL
+      pt_BR: Image URL
+    human_description:
+      en_US: "Image URL to extract text from"
+      zh_Hans: "要提取文字的图片URL"
+      pt_BR: "Image URL to extract text from"
+    llm_description: "URL of the image to extract text from"
+    form: llm
+  - name: api_endpoint
+    type: string
+    required: false
+    label:
+      en_US: API Endpoint
+      zh_Hans: API端点
+      pt_BR: API Endpoint
+    human_description:
+      en_US: "OnnxOCR service API endpoint URL"
+      zh_Hans: "OnnxOCR服务API端点URL"
+      pt_BR: "OnnxOCR service API endpoint URL"
+    llm_description: "The OnnxOCR service API endpoint URL"
+    form: form
+    default: "http://127.0.0.1:5005"
+extra:
+  python:
+    source: tools/ocr-tool.py
+output_schema:
+  type: object
+  properties:
+    extracted_text:
+      type: string
+      description: The extracted text from the image (clean text format)
+    ocr_results:
+      type: object
+      description: Complete OCR API response with coordinates and confidence scores
+    processing_time:
+      type: number
+      description: Time taken to process the image in seconds
