@@ -17,6 +17,7 @@ class OnnxOcrTool(Tool):
         try:
             image_url = tool_parameters.get("image_url", "").strip()
             api_endpoint = tool_parameters.get("api_endpoint", "http://127.0.0.1:5005").strip()
+            timeout = tool_parameters.get("timeout", 30)
             
             if not image_url.strip():
                 yield self.create_text_message("Error: Image URL is required.")
@@ -27,7 +28,7 @@ class OnnxOcrTool(Tool):
                 return
             
             try:
-                image_data = download_image_from_url(image_url, timeout=10)
+                image_data = download_image_from_url(image_url, timeout=timeout)
                 
                 base64_image = convert_image_to_base64(image_data)
                 
@@ -36,7 +37,7 @@ class OnnxOcrTool(Tool):
                 return
             
             try:
-                ocr_response = call_ocr_api(api_endpoint, base64_image, timeout=10, max_retries=2)
+                ocr_response = call_ocr_api(api_endpoint, base64_image, timeout=timeout, max_retries=2)
                 
             except Exception as e:
                 yield self.create_text_message(f"Error calling OCR API: {str(e)}")

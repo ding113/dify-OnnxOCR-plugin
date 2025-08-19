@@ -39,6 +39,20 @@ parameters:
     llm_description: "The OnnxOCR service API endpoint URL"
     form: form
     default: "http://127.0.0.1:5005"
+  - name: timeout
+    type: number
+    required: false
+    label:
+      en_US: Timeout (seconds)
+      zh_Hans: 超时时间（秒）
+      pt_BR: Timeout (segundos)
+    human_description:
+      en_US: "Request timeout for image download and OCR API calls (5-300 seconds)"
+      zh_Hans: "图片下载和OCR API调用的超时时间（5-300秒）"
+      pt_BR: "Timeout de solicitação para download de imagem e chamadas da API OCR (5-300 segundos)"
+    llm_description: "Timeout in seconds for network requests. Increase for large images or slow networks."
+    form: form
+    default: 30
 extra:
   python:
     source: tools/ocr-tool.py
